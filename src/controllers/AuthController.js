@@ -5,7 +5,7 @@ const Cliente = require('../models/modelCliente.js');
 
 // Validaciones sencillas
 const validarEmail = email => typeof email === 'string' && email.includes('@');
-const validarPassword= password => typeof password === 'string' && password.length >= 8;
+const validarPassword = password => typeof password === 'string' && password.length >= 8;
 
 async function registro(req, res) {
     const { nombre, email, password } = req.body ?? {};
@@ -31,7 +31,7 @@ async function registro(req, res) {
 
 async function login(req, res) {
     const { email, password } = req.body ?? {};
-    if (!validarEmail(email) || !validarPassword(password)) {
+    if (!validarEmail(email) || typeof password !== 'string' || !password) {   // CAMBIADO
         return res.status(400).json({ error: 'Email y clave son obligatorios' });
     }
     try {
